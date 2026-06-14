@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tech Expert Solutions — App Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --orange:#ff9900;
+    --orange-dark:#e68a00;
+    --cyan:#00d4ff;
+    --navy:#0a1628;
+    --navy2:#0d1f3c;
+    --navy3:#112347;
+    --navy-card:#0f2040;
+    --white:#ffffff;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--navy);color:#fff;overflow-x:hidden}
+  ::-webkit-scrollbar{width:6px}
+  ::-webkit-scrollbar-track{background:var(--navy)}
+  ::-webkit-scrollbar-thumb{background:var(--orange);border-radius:3px}
+  ::selection{background:rgba(255,153,0,.3);color:#fff}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:rgba(10,22,40,.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,153,0,.2);box-shadow:0 4px 30px rgba(0,0,0,.4)}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .logo-text .brand{font-family:'Syne',sans-serif;font-weight:900;font-size:18px;color:#fff;letter-spacing:-.3px}
+  .logo-text .sub{font-family:'Syne',sans-serif;font-weight:600;font-size:11px;color:var(--orange);letter-spacing:3px}
+  .nav-links{display:flex;align-items:center;gap:4px}
+  .nav-links a{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;color:#ccc;text-decoration:none;transition:all .2s}
+  .nav-links a:hover,.nav-links a.active{color:var(--orange);background:rgba(255,153,0,.1)}
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  .btn-enroll{background:var(--orange);color:var(--navy);font-weight:700;font-size:13px;padding:10px 20px;border-radius:10px;text-decoration:none;transition:all .2s}
+  .btn-enroll:hover{background:var(--orange-dark);transform:translateY(-1px)}
+  .btn-login{font-size:13px;font-weight:600;color:#ccc;padding:8px 16px;border-radius:10px;text-decoration:none;transition:all .2s}
+  .btn-login:hover{color:#fff;background:rgba(255,255,255,.05)}
+
+  /* PAGE TABS */
+  .page-tabs{background:var(--navy2);border-bottom:1px solid rgba(255,153,0,.15);position:sticky;top:64px;z-index:90}
+  .tabs-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;gap:0;overflow-x:auto}
+  .tab-btn{padding:14px 20px;font-size:13px;font-weight:600;color:#888;border:none;background:none;cursor:pointer;transition:all .2s;white-space:nowrap;border-bottom:2px solid transparent}
+  .tab-btn.active,.tab-btn:hover{color:var(--orange);border-bottom-color:var(--orange)}
+  .page{display:none}.page.active{display:block}
+
+  /* HERO */
+  .hero{min-height:85vh;display:flex;align-items:center;background:var(--navy);position:relative;overflow:hidden;padding:80px 24px 60px}
+  .grid-bg{background-image:linear-gradient(rgba(0,212,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.04) 1px,transparent 1px);background-size:60px 60px;position:absolute;inset:0}
+  .hero-glow{position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(255,153,0,.12),transparent 70%);pointer-events:none}
+  .hero-glow2{position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(0,212,255,.08),transparent 70%);pointer-events:none}
+  .hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,153,0,.1);border:1px solid rgba(255,153,0,.25);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:600;color:var(--orange);letter-spacing:1px;margin-bottom:24px}
+  .hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .hero-title{font-family:'Syne',sans-serif;font-weight:900;font-size:clamp(36px,5vw,60px);line-height:1.08;margin-bottom:20px}
+  .hero-title .accent{color:var(--orange)}
+  .hero-title .cyan{color:var(--cyan)}
+  .hero-desc{color:#94a3b8;font-size:17px;line-height:1.7;margin-bottom:32px;max-width:480px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn-primary{background:var(--orange);color:var(--navy);font-weight:700;font-size:15px;padding:14px 28px;border-radius:12px;text-decoration:none;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+  .btn-primary:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,153,0,.3)}
+  .btn-secondary{background:transparent;color:#fff;font-weight:600;font-size:15px;padding:14px 28px;border-radius:12px;text-decoration:none;border:1px solid rgba(255,255,255,.2);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+  .btn-secondary:hover{border-color:var(--cyan);color:var(--cyan)}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+  .stat-item{text-align:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 12px}
+  .stat-num{font-family:'Syne',sans-serif;font-weight:900;font-size:32px;color:var(--orange)}
+  .stat-label{font-size:12px;color:#94a3b8;margin-top:4px}
+  .hero-card{background:var(--navy-card);border:1px solid rgba(255,153,0,.25);border-radius:24px;padding:28px;position:relative;overflow:hidden}
+  .hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),var(--cyan))}
+  .course-list{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+  .course-item{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;transition:all .2s;cursor:default}
+  .course-item:hover{border-color:rgba(255,153,0,.3);background:rgba(255,153,0,.05)}
+  .course-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .course-icon.aws{background:rgba(255,153,0,.15)}
+  .course-icon.mf{background:rgba(0,212,255,.12)}
+  .course-meta{font-size:11px;color:#94a3b8;margin-top:3px}
+  .course-badge{margin-left:auto;font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;background:rgba(255,153,0,.1);color:var(--orange);border:1px solid rgba(255,153,0,.25)}
+
+  /* SECTION BASICS */
+  .section{padding:80px 24px}
+  .section-inner{max-width:1200px;margin:0 auto}
+  .section-label{font-size:11px;font-weight:600;color:var(--orange);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+  .section-title{font-family:'Syne',sans-serif;font-weight:900;font-size:clamp(28px,4vw,44px);line-height:1.1;margin-bottom:16px}
+  .section-desc{color:#94a3b8;font-size:16px;line-height:1.7;max-width:600px}
+  .section-head{text-align:center;margin-bottom:56px}
+  .section-head .section-desc{margin:0 auto}
+
+  /* CARDS */
+  .orange-card{background:var(--navy-card);border:1px solid rgba(255,153,0,.2);border-radius:20px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+  /* FEATURES */
+  .feature-card{padding:28px;transition:all .2s}
+  .feature-card:hover{border-color:rgba(255,153,0,.4);transform:translateY(-4px)}
+  .feature-icon{font-size:32px;margin-bottom:16px}
+  .feature-title{font-family:'Syne',sans-serif;font-weight:700;font-size:18px;margin-bottom:8px}
+  .feature-desc{color:#94a3b8;font-size:14px;line-height:1.6}
+
+  /* PLACEMENTS */
+  .placement-card{padding:24px;display:flex;align-items:start;gap:16px;transition:all .2s}
+  .placement-card:hover{border-color:rgba(255,153,0,.4)}
+  .placement-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:900;font-size:18px;color:var(--navy);flex-shrink:0}
+  .placement-name{font-weight:700;font-size:15px}
+  .placement-company{font-size:13px;color:var(--orange);font-weight:600;margin-top:2px}
+  .placement-role{font-size:12px;color:#94a3b8;margin-top:2px}
+  .placement-pkg{margin-left:auto;font-family:'Syne',sans-serif;font-weight:900;font-size:18px;color:var(--cyan);white-space:nowrap}
+  .placement-lpa{font-size:11px;color:#94a3b8}
+
+  /* TRAINERS */
+  .trainer-card{padding:28px;text-align:center;transition:all .2s}
+  .trainer-card:hover{border-color:rgba(255,153,0,.4);transform:translateY(-4px)}
+  .trainer-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,rgba(255,153,0,.2),rgba(0,212,255,.2));border:2px solid rgba(255,153,0,.3);display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 16px}
+  .trainer-name{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:4px}
+  .trainer-role{font-size:13px;color:var(--orange);font-weight:600;margin-bottom:8px}
+  .trainer-desc{font-size:13px;color:#94a3b8;line-height:1.5}
+  .trainer-exp{display:inline-flex;align-items:center;gap:6px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);border-radius:100px;padding:4px 12px;font-size:11px;font-weight:600;color:var(--cyan);margin-top:10px}
+
+  /* CONTACT */
+  .input-field{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 16px;color:#fff;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:all .2s}
+  .input-field:focus{border-color:var(--orange);background:rgba(255,153,0,.05)}
+  .input-field::placeholder{color:#555}
+  label.field-label{display:block;font-size:11px;font-weight:700;color:#888;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+  .form-group{margin-bottom:16px}
+
+  /* DASHBOARD */
+  .dashboard-layout{display:flex;min-height:600px;background:var(--navy);border-radius:20px;overflow:hidden;border:1px solid rgba(255,153,0,.15)}
+  .sidebar{width:220px;background:var(--navy2);border-right:1px solid rgba(255,153,0,.15);flex-shrink:0;display:flex;flex-direction:column}
+  .sidebar-head{padding:20px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .sidebar-head .role{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:#fff}
+  .sidebar-head .name{font-size:12px;color:#666;margin-top:3px}
+  .sidebar-nav{padding:12px;flex:1}
+  .sidebar-link{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:500;color:#888;cursor:pointer;margin-bottom:2px;transition:all .2s;border:1px solid transparent}
+  .sidebar-link.active,.sidebar-link:hover{color:var(--orange);background:rgba(255,153,0,.1);border-color:rgba(255,153,0,.2)}
+  .dashboard-main{flex:1;padding:28px;overflow:hidden}
+  .dash-title{font-family:'Syne',sans-serif;font-weight:900;font-size:22px;margin-bottom:20px}
+  .stat-card{padding:20px;border-radius:16px}
+  .stat-icon{font-size:24px;margin-bottom:8px}
+  .stat-big{font-family:'Syne',sans-serif;font-weight:900;font-size:32px;color:var(--orange)}
+  .stat-sublabel{font-size:12px;color:#94a3b8;margin-top:4px}
+
+  /* VIDEO ITEM */
+  .video-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin-bottom:10px;transition:all .2s}
+  .video-item:hover{border-color:rgba(255,153,0,.25);background:rgba(255,153,0,.04)}
+  .video-thumb{width:48px;height:48px;border-radius:12px;background:rgba(255,153,0,.12);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .video-info{flex:1}
+  .video-title{font-size:14px;font-weight:600}
+  .video-meta{font-size:12px;color:#666;margin-top:3px}
+  .progress-bar{height:4px;background:rgba(255,255,255,.1);border-radius:4px;margin-top:6px;width:160px}
+  .progress-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--orange),var(--cyan))}
+  .watch-btn{font-size:12px;font-weight:600;color:var(--orange);white-space:nowrap}
+
+  /* FOOTER */
+  footer{background:var(--navy2);border-top:1px solid rgba(255,153,0,.15);padding:56px 24px 32px}
+  .footer-inner{max-width:1200px;margin:0 auto}
+  .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:48px}
+  .footer-brand p{color:#94a3b8;font-size:13px;line-height:1.7;margin-top:14px;max-width:280px}
+  .footer-socials{display:flex;gap:10px;margin-top:18px}
+  .social-btn{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-decoration:none;transition:all .2s}
+  .social-li{background:rgba(0,119,181,.2);border:1px solid rgba(0,119,181,.3);color:#0077b5}
+  .social-li:hover{background:rgba(0,119,181,.35)}
+  .social-wa{background:rgba(37,211,102,.2);border:1px solid rgba(37,211,102,.3);color:#25d366}
+  .social-wa:hover{background:rgba(37,211,102,.35)}
+  .social-web{background:rgba(255,153,0,.12);border:1px solid rgba(255,153,0,.25);color:var(--orange)}
+  .social-web:hover{background:rgba(255,153,0,.2)}
+  .footer-col h4{font-family:'Syne',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;color:var(--orange);text-transform:uppercase;margin-bottom:18px}
+  .footer-col ul{list-style:none}
+  .footer-col ul li{margin-bottom:10px}
+  .footer-col ul li a{color:#94a3b8;text-decoration:none;font-size:13px;transition:color .2s}
+  .footer-col ul li a:hover{color:#fff}
+  .footer-contact-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .fc-icon{width:32px;height:32px;border-radius:8px;background:rgba(255,153,0,.1);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:1px}
+  .fc-text{font-size:13px;color:#94a3b8}
+  .fc-text a{color:#94a3b8;text-decoration:none}
+  .fc-text a:hover{color:#fff}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .footer-bottom p{font-size:13px;color:#555}
+
+  /* WHATSAPP FLOAT */
+  .wa-float{position:fixed;bottom:24px;right:24px;z-index:200}
+  .wa-btn{width:56px;height:56px;border-radius:50%;background:#25d366;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 20px rgba(37,211,102,.5);transition:transform .2s}
+  .wa-btn:hover{transform:scale(1.1)}
+  .wa-popup{position:absolute;bottom:70px;right:0;width:288px;background:var(--navy-card);border:1px solid rgba(255,153,0,.25);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:fadeUp .3s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .wa-popup-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+  .wa-popup-head .title{font-family:'Syne',sans-serif;font-weight:700;font-size:14px}
+  .wa-popup-head .sub{font-size:11px;color:#666;margin-top:2px}
+  .wa-popup a{display:block;text-align:center;padding:10px;border-radius:12px;font-size:13px;font-weight:600;text-decoration:none;margin-bottom:8px;transition:all .2s}
+  .wa-cta1{background:#25d366;color:#fff}
+  .wa-cta1:hover{background:#22c55e}
+  .wa-cta2{background:rgba(37,211,102,.7);color:#fff}
+  .wa-cta2:hover{background:#25d366}
+  .wa-cta3{border:1px solid rgba(37,211,102,.35);color:#25d366}
+  .wa-cta3:hover{background:rgba(37,211,102,.1)}
+  .wa-popup-foot{text-align:center;font-size:11px;color:#555;margin-top:8px}
+
+  /* ADMIN SIDEBAR */
+  .admin-sidebar .sidebar-head .role{color:var(--orange)}
+
+  /* TAGS */
+  .tag{display:inline-flex;align-items:center;gap:4px;background:rgba(255,153,0,.1);border:1px solid rgba(255,153,0,.2);border-radius:100px;padding:3px 10px;font-size:11px;font-weight:600;color:var(--orange)}
+  .tag.cyan{background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.2);color:var(--cyan)}
+  .tag.green{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.2);color:#22c55e}
+
+  /* ASSIGNMENT */
+  .assignment-card{padding:20px;margin-bottom:14px;border-radius:16px}
+  .assignment-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:6px}
+  .assignment-desc{font-size:13px;color:#94a3b8;margin-bottom:10px}
+  .due-date{font-size:12px;color:var(--orange);font-weight:600}
+
+  /* CONTACT GRID */
+  .contact-info-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+  .ci-icon{width:44px;height:44px;border-radius:14px;background:rgba(255,153,0,.1);border:1px solid rgba(255,153,0,.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .ci-label{font-size:11px;font-weight:700;color:#666;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+  .ci-value{font-size:14px;font-weight:500;color:#fff}
+  .ci-value a{color:#fff;text-decoration:none}
+  .ci-value a:hover{color:var(--orange)}
+
+  /* MOCK TEST */
+  .test-card{padding:24px;cursor:pointer;transition:all .2s;border-radius:18px}
+  .test-card:hover{border-color:rgba(255,153,0,.4);transform:translateY(-4px)}
+  .test-icon{font-size:36px;margin-bottom:12px}
+  .test-title{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:10px}
+  .test-meta{display:flex;gap:14px;font-size:13px;color:#94a3b8;margin-bottom:14px}
+  .start-btn{font-size:13px;font-weight:700;color:var(--orange)}
+
+  /* ABOUT */
+  .about-highlight{background:linear-gradient(135deg,rgba(255,153,0,.08),rgba(0,212,255,.05));border:1px solid rgba(255,153,0,.2);border-radius:20px;padding:32px}
+  .timeline-item{display:flex;gap:20px;margin-bottom:28px}
+  .timeline-dot{width:12px;height:12px;border-radius:50%;background:var(--orange);margin-top:5px;flex-shrink:0;position:relative}
+  .timeline-dot::before{content:'';position:absolute;top:12px;left:5px;width:2px;height:calc(100% + 16px);background:rgba(255,153,0,.2)}
+
+  /* SCROLLBAR HIDE for tabs */
+  .tabs-inner::-webkit-scrollbar{height:0}
+
+  @media(max-width:768px){
+    .hero-inner,.footer-grid,.grid-3,.grid-4{grid-template-columns:1fr}
+    .grid-2{grid-template-columns:1fr}
+    .dashboard-layout{flex-direction:column}
+    .sidebar{width:100%;min-height:auto}
+    .sidebar-nav{display:flex;overflow-x:auto;padding:8px 12px}
+    .sidebar-link{white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo" onclick="showPage('home')">
+      <svg width="38" height="38" viewBox="0 0 44 44" fill="none">
+        <rect width="44" height="44" rx="10" fill="rgba(255,153,0,0.12)"/>
+        <path d="M14 10h16M22 10v24" stroke="#ff9900" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="22" cy="10" r="4" fill="#00d4ff"/>
+        <path d="M14 28 Q14 36 22 36 Q30 36 30 28" stroke="#ff9900" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="logo-text">
+        <div class="brand">TECH EXPERT</div>
+        <div class="sub">SOLUTIONS</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#" class="active" onclick="showPage('home');highlightNav(this)">Home</a>
+      <a href="#" onclick="showPage('about');highlightNav(this)">About</a>
+      <a href="#" onclick="showPage('courses');highlightNav(this)">Courses</a>
+      <a href="#" onclick="showPage('trainers');highlightNav(this)">Trainers</a>
+      <a href="#" onclick="showPage('placements');highlightNav(this)">Placements</a>
+      <a href="#" onclick="showPage('contact');highlightNav(this)">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="btn-login" onclick="showPage('login');event.preventDefault()">Login</a>
+      <a href="#" class="btn-enroll" onclick="showPage('register');event.preventDefault()">Enroll Now →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE TABS -->
+<div class="page-tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="showPage('home');setTab(this)">🏠 Home</button>
+    <button class="tab-btn" onclick="showPage('about');setTab(this)">ℹ️ About</button>
+    <button class="tab-btn" onclick="showPage('courses');setTab(this)">📚 Courses</button>
+    <button class="tab-btn" onclick="showPage('trainers');setTab(this)">👨‍🏫 Trainers</button>
+    <button class="tab-btn" onclick="showPage('placements');setTab(this)">🏆 Placements</button>
+    <button class="tab-btn" onclick="showPage('contact');setTab(this)">📬 Contact</button>
+    <button class="tab-btn" onclick="showPage('login');setTab(this)">🔐 Login</button>
+    <button class="tab-btn" onclick="showPage('register');setTab(this)">🚀 Register</button>
+    <button class="tab-btn" onclick="showPage('student');setTab(this)">🎓 Student Dashboard</button>
+    <button class="tab-btn" onclick="showPage('admin');setTab(this)">⚡ Admin Dashboard</button>
+  </div>
+</div>
+
+<!-- ===================== HOME ===================== -->
+<div id="page-home" class="page active">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge"><span></span>pasalapudi-bypass junction #1 Cloud Training</div>
+        <h1 class="hero-title">Master <span class="accent">AWS DevOps</span> &amp; <span class="cyan">Mainframe</span> Engineering</h1>
+        <p class="hero-desc">Industry-led training with real project experience. 95% placement record since 2015. Transform your career with Tech Expert Solutions.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('courses');setTabByIndex(2)">Explore Courses →</button>
+          <button class="btn-secondary" onclick="showPage('contact');setTabByIndex(5)">📞 Book Free Demo</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Students Trained</div></div>
+          <div class="stat-item"><div class="stat-num">95%</div><div class="stat-label">Placement Rate</div></div>
+          <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="hero-card">
+          <div class="section-label">Our Programmes</div>
+          <div class="hero-title" style="font-size:20px;margin-bottom:0">Choose Your Path</div>
+          <div class="course-list">
+            <div class="course-item">
+              <div class="course-icon aws">☁️</div>
+              <div>
+                <div style="font-weight:700;font-size:14px">AWS DevOps Engineer</div>
+                <div class="course-meta">6 months · 120+ hours · Hands-on labs</div>
+              </div>
+              <div class="course-badge">Most Popular</div>
+            </div>
+            <div class="course-item">
+              <div class="course-icon mf">🖥️</div>
+              <div>
+                <div style="font-weight:700;font-size:14px">Mainframe Development</div>
+                <div class="course-meta">4 months · 80+ hours · COBOL / JCL</div>
+              </div>
+              <div class="course-badge" style="background:rgba(0,212,255,.1);color:#00d4ff;border-color:rgba(0,212,255,.25)">Niche Skill</div>
+            </div>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center;margin-top:18px" onclick="showPage('register');setTabByIndex(7)">Start Your Journey →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" style="background:var(--navy2)">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title">Everything You Need to <span style="color:var(--orange)">Succeed</span></h2>
+        <p class="section-desc">A complete learning ecosystem built for real-world cloud careers.</p>
+      </div>
+      <div class="grid-3">
+        <div class="orange-card feature-card">
+          <div class="feature-icon">🎓</div>
+          <div class="feature-title">Expert-Led Training</div>
+          <div class="feature-desc">Learn from industry veterans with 10+ years of real-world AWS and mainframe experience at top MNCs.</div>
+        </div>
+        <div class="orange-card feature-card">
+          <div class="feature-icon">🤖</div>
+          <div class="feature-title">AI Interview Prep</div>
+          <div class="feature-desc">Practice with our AI-powered mock interviewer that simulates real HR and technical rounds.</div>
+        </div>
+        <div class="orange-card feature-card">
+          <div class="feature-icon">🏆</div>
+          <div class="feature-title">Guaranteed Placements</div>
+          <div class="feature-desc">95% placement record with companies like TCS, Infosys, Wipro, HCL and 20+ more partners.</div>
+        </div>
+        <div class="orange-card feature-card">
+          <div class="feature-icon">📹</div>
+          <div class="feature-title">Recorded Sessions</div>
+          <div class="feature-desc">All sessions recorded and available 24/7 in your student portal. Learn at your own pace.</div>
+        </div>
+        <div class="orange-card feature-card">
+          <div class="feature-icon">📝</div>
+          <div class="feature-title">Weekly Assignments</div>
+          <div class="feature-desc">Hands-on projects and assignments reviewed by trainers. Submit via GitHub and get instant feedback.</div>
+        </div>
+        <div class="orange-card feature-card">
+          <div class="feature-icon">🧪</div>
+          <div class="feature-title">Mock Tests</div>
+          <div class="feature-desc">Timed assessments modeled on AWS certification exams. Track your progress with detailed analytics.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PLACEMENTS PREVIEW -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">Success Stories</div>
+        <h2 class="section-title">Students Now Working At <span style="color:var(--orange)">Top Companies</span></h2>
+      </div>
+      <div class="grid-3">
+        <div class="orange-card placement-card">
+          <div class="placement-avatar">R</div>
+          <div>
+            <div class="placement-name">veeraprasad koduri</div>
+            <div class="placement-company">Tata Consultancy Services</div>
+            <div class="placement-role">AWS DevOps Engineer</div>
+          </div>
+          <div style="text-align:right">
+            <div class="placement-pkg">12 LPA</div>
+            <div class="placement-lpa">Package</div>
+          </div>
+        </div>
+        <div class="orange-card placement-card">
+          <div class="placement-avatar">P</div>
+          <div>
+            <div class="placement-name">Srinivas</div>
+            <div class="placement-company">Infosys</div>
+            <div class="placement-role">Mainframe Developer</div>
+          </div>
+          <div style="text-align:right">
+            <div class="placement-pkg">9 LPA</div>
+            <div class="placement-lpa">Package</div>
+          </div>
+        </div>
+        <div class="orange-card placement-card">
+          <div class="placement-avatar">A</div>
+          <div>
+            <div class="placement-name">shiva s </div>
+            <div class="placement-company">HCL Technologies</div>
+            <div class="placement-role">Cloud Solutions Architect</div>
+          </div>
+          <div style="text-align:right">
+            <div class="placement-pkg">15 LPA</div>
+            <div class="placement-lpa">Package</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:32px">
+        <button class="btn-primary" onclick="showPage('placements');setTabByIndex(4)">View All Placements →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== ABOUT ===================== -->
+<div id="page-about" class="page">
+  <div style="padding-top:40px"></div>
+  <section class="section">
+    <div class="section-inner">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center">
+        <div>
+          <div class="section-label">Our Story</div>
+          <h1 class="section-title">East Godavari's Premier <span style="color:var(--orange)">Cloud Training</span> Institute</h1>
+          <p style="color:#94a3b8;font-size:16px;line-height:1.8;margin:20px 0">Founded in 2015 by <strong style="color:#fff">Janardhan Vasamsetti</strong>, Tech Expert Solutions started with a simple mission: bring enterprise-grade AWS DevOps and Mainframe training to Andhra Pradesh. We've grown from a 5-student cohort to 500+ alumni across India's top IT firms.</p>
+          <div class="about-highlight">
+            <div class="section-label" style="margin-bottom:18px">Our Journey</div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div><div style="font-weight:700;font-size:14px">2015 — Founded</div><div style="font-size:13px;color:#94a3b8;margin-top:4px">Started with 5 students and a vision to democratize cloud education in AP.</div></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div><div style="font-weight:700;font-size:14px">2018 — Added Mainframe Track</div><div style="font-size:13px;color:#94a3b8;margin-top:4px">Expanded curriculum to include COBOL and JCL to meet banking demand.</div></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" style="margin-bottom:0"></div>
+              <div><div style="font-weight:700;font-size:14px">2024 — AI-Powered Platform</div><div style="font-size:13px;color:#94a3b8;margin-top:4px">Launched the Student Portal with AI Interview Prep and Mock Tests.</div></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="orange-card" style="padding:32px">
+            <div class="section-label">By The Numbers</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px">
+              <div style="text-align:center;padding:20px;background:rgba(255,255,255,.03);border-radius:14px">
+                <div style="font-family:'Syne',sans-serif;font-weight:900;font-size:40px;color:var(--orange)">500+</div>
+                <div style="font-size:13px;color:#94a3b8;margin-top:6px">Students Trained</div>
+              </div>
+              <div style="text-align:center;padding:20px;background:rgba(255,255,255,.03);border-radius:14px">
+                <div style="font-family:'Syne',sans-serif;font-weight:900;font-size:40px;color:var(--cyan)">95%</div>
+                <div style="font-size:13px;color:#94a3b8;margin-top:6px">Placement Rate</div>
+              </div>
+              <div style="text-align:center;padding:20px;background:rgba(255,255,255,.03);border-radius:14px">
+                <div style="font-family:'Syne',sans-serif;font-weight:900;font-size:40px;color:var(--orange)">10+</div>
+                <div style="font-size:13px;color:#94a3b8;margin-top:6px">Years Experience</div>
+              </div>
+              <div style="text-align:center;padding:20px;background:rgba(255,255,255,.03);border-radius:14px">
+                <div style="font-family:'Syne',sans-serif;font-weight:900;font-size:40px;color:var(--cyan)">20+</div>
+                <div style="font-size:13px;color:#94a3b8;margin-top:6px">Hiring Partners</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== COURSES ===================== -->
+<div id="page-courses" class="page">
+  <div style="padding-top:40px"></div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">Our Programmes</div>
+        <h1 class="section-title">Industry-Ready <span style="color:var(--orange)">Courses</span></h1>
+        <p class="section-desc">Practical, project-based curricula designed with input from hiring managers at top IT companies.</p>
+      </div>
+      <div class="grid-2" style="gap:32px">
+        <div class="orange-card" style="padding:36px;border-color:rgba(255,153,0,.35)">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+            <div style="font-size:48px">☁️</div>
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-weight:900;font-size:22px">AWS DevOps Engineer</div>
+              <div style="display:flex;gap:8px;margin-top:6px"><span class="tag">Most Popular</span><span class="tag cyan">6 Months</span></div>
+            </div>
+          </div>
+          <p style="color:#94a3b8;font-size:14px;line-height:1.7;margin-bottom:24px">Master the complete AWS ecosystem and modern DevOps practices. From EC2 and S3 to CI/CD pipelines with Jenkins, Docker and Kubernetes — build production-grade infrastructure from day one.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px">
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8"><span style="color:var(--orange)">✓</span> AWS Core Services</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8"><span style="color:var(--orange)">✓</span> Docker & Kubernetes</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8"><span style="color:var(--orange)">✓</span> Jenkins CI/CD</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8"><span style="color:var(--orange)">✓</span> Terraform & Ansible</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8"><span style="color:var(--orange)">✓</span> Linux & Shell Scripting</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8"><span style="color:var(--orange)">✓</span> AWS Certification Prep</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:16px;background:rgba(255,153,0,.06);border-radius:12px;margin-bottom:20px">
+            <div><div style="font-size:11px;color:#888;letter-spacing:1px;text-transform:uppercase">Duration</div><div style="font-weight:700;font-size:15px;color:#fff">6 Months · 120+ hrs</div></div>
+            <div style="text-align:right"><div style="font-size:11px;color:#888;letter-spacing:1px;text-transform:uppercase">Avg Package</div><div style="font-weight:900;font-size:20px;color:var(--orange);font-family:'Syne',sans-serif">12 LPA</div></div>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center" onclick="showPage('contact');setTabByIndex(5)">Enquire Now →</button>
+        </div>
+        <div class="orange-card" style="padding:36px;border-color:rgba(0,212,255,.25)">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+            <div style="font-size:48px">🖥️</div>
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-weight:900;font-size:22px">Mainframe Development</div>
+              <div style="display:flex;gap:8px;margin-top:6px"><span class="tag cyan">Niche & High Demand</span><span class="tag">4 Months</span></div>
+            </div>
+          </div>
+          <p style="color:#94a3b8;font-size:14px;line-height:1.7;margin-bottom:24px">IBM Mainframes power 95% of the world's banking transactions. Become one of the rare specialists in COBOL, JCL, and CICS — a skill set that commands exceptional salaries and lifetime job security.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px">
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8"><span style="color:var(--cyan)">✓</span> COBOL Programming</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8"><span style="color:var(--cyan)">✓</span> JCL & VSAM</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8"><span style="color:var(--cyan)">✓</span> CICS & DB2</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8"><span style="color:var(--cyan)">✓</span> RACF Security</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8"><span style="color:var(--cyan)">✓</span> Batch Processing</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8"><span style="color:var(--cyan)">✓</span> zOS Fundamentals</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:16px;background:rgba(0,212,255,.06);border-radius:12px;margin-bottom:20px">
+            <div><div style="font-size:11px;color:#888;letter-spacing:1px;text-transform:uppercase">Duration</div><div style="font-weight:700;font-size:15px;color:#fff">4 Months · 80+ hrs</div></div>
+            <div style="text-align:right"><div style="font-size:11px;color:#888;letter-spacing:1px;text-transform:uppercase">Avg Package</div><div style="font-weight:900;font-size:20px;color:var(--cyan);font-family:'Syne',sans-serif">10 LPA</div></div>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center;background:var(--cyan);color:var(--navy)" onclick="showPage('contact');setTabByIndex(5)">Enquire Now →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== TRAINERS ===================== -->
+<div id="page-trainers" class="page">
+  <div style="padding-top:40px"></div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">Meet The Team</div>
+        <h1 class="section-title">Learn From <span style="color:var(--orange)">Industry Experts</span></h1>
+        <p class="section-desc">Our trainers aren't just teachers — they've built and shipped real cloud infrastructure at scale.</p>
+      </div>
+      <div class="grid-3">
+        <div class="orange-card trainer-card">
+          <div class="trainer-avatar">👨‍💼</div>
+          <div class="trainer-name">Janardhan Vasamsetti</div>
+          <div class="trainer-role">Founder & Lead Trainer</div>
+          <div class="trainer-desc">AWS Certified Solutions Architect with 12+ years across TCS, Wipro, and HCL. Expert in DevOps toolchains and enterprise migrations.</div>
+          <div class="trainer-exp">⭐ 12+ Years Experience</div>
+        </div>
+        <div class="orange-card trainer-card">
+          <div class="trainer-avatar">👩‍💻</div>
+          <div class="trainer-name">Janardhan Vasamsetti</div>
+          <div class="trainer-role">Mainframe SME</div>
+          <div class="trainer-desc">20+ years of IBM Mainframe experience at SBI and HDFC. Specialist in COBOL, JCL, CICS and DB2 optimization.</div>
+          <div class="trainer-exp" style="background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.2);color:var(--cyan)">⭐ 20+ Years Experience</div>
+        </div>
+        <div class="orange-card trainer-card">
+          <div class="trainer-avatar">🧑‍🔧</div>
+          <div class="trainer-name">Janardhan Vasamsetti</div>
+          <div class="trainer-role">DevOps & Cloud Trainer</div>
+          <div class="trainer-desc">Former DevOps Lead at Infosys. Deep expertise in Kubernetes orchestration, Terraform, and multi-cloud architectures.</div>
+          <div class="trainer-exp">⭐ 8+ Years Experience</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== PLACEMENTS ===================== -->
+<div id="page-placements" class="page">
+  <div style="padding-top:40px"></div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">Our Track Record</div>
+        <h1 class="section-title">Placed in <span style="color:var(--orange)">Top Companies</span> Across India</h1>
+        <p class="section-desc">95% of our graduates are hired within 3 months of course completion.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:48px">
+        <div class="orange-card stat-card"><div class="stat-icon">🎓</div><div class="stat-big">500+</div><div class="stat-sublabel">Students Placed</div></div>
+        <div class="orange-card stat-card"><div class="stat-icon">📈</div><div class="stat-big">95%</div><div class="stat-sublabel">Placement Rate</div></div>
+        <div class="orange-card stat-card"><div class="stat-icon">💰</div><div class="stat-big">12 LPA</div><div class="stat-sublabel">Avg Package</div></div>
+        <div class="orange-card stat-card"><div class="stat-icon">🏢</div><div class="stat-big">20+</div><div class="stat-sublabel">Partner Companies</div></div>
+      </div>
+      <div class="grid-3">
+        <div class="orange-card placement-card"><div class="placement-avatar">R</div><div><div class="placement-name">veeraprasad koduri</div><div class="placement-company">TCS</div><div class="placement-role">AWS DevOps Engineer</div></div><div style="text-align:right"><div class="placement-pkg">12 LPA</div><div class="placement-lpa">Package</div></div></div>
+        <div class="orange-card placement-card"><div class="placement-avatar">P</div><div><div class="placement-name">veeraprasad koduri</div><div class="placement-company">Infosys</div><div class="placement-role">Mainframe Developer</div></div><div style="text-align:right"><div class="placement-pkg">9 LPA</div><div class="placement-lpa">Package</div></div></div>
+        <div class="orange-card placement-card"><div class="placement-avatar">A</div><div><div class="placement-name">veeraprasad koduri</div><div class="placement-company">HCL</div><div class="placement-role">Cloud Architect</div></div><div style="text-align:right"><div class="placement-pkg">15 LPA</div><div class="placement-lpa">Package</div></div></div>
+        <div class="orange-card placement-card"><div class="placement-avatar">S</div><div><div class="placement-name">veeraprasad koduri</div><div class="placement-company">Wipro</div><div class="placement-role">DevOps Lead</div></div><div style="text-align:right"><div class="placement-pkg">11 LPA</div><div class="placement-lpa">Package</div></div></div>
+        <div class="orange-card placement-card"><div class="placement-avatar">V</div><div><div class="placement-name">veeraprasad koduri</div><div class="placement-company">Cognizant</div><div class="placement-role">sql Developer</div></div><div style="text-align:right"><div class="placement-pkg">8 LPA</div><div class="placement-lpa">Package</div></div></div>
+        <div class="orange-card placement-card"><div class="placement-avatar">M</div><div><div class="placement-name">veeraprasad koduri</div><div class="placement-company">IBM India</div><div class="placement-role">Azure Devops Engineer</div></div><div style="text-align:right"><div class="placement-pkg">18 LPA</div><div class="placement-lpa">Package</div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== CONTACT ===================== -->
+<div id="page-contact" class="page">
+  <div style="padding-top:40px"></div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">Get In Touch</div>
+        <h1 class="section-title">Start Your <span style="color:var(--orange)">Journey</span> Today</h1>
+        <p class="section-desc">Ready to transform your career? Reach out and our team will respond within 24 hours.</p>
+      </div>
+      <div class="grid-2" style="gap:48px;align-items:start">
+        <div>
+          <h2 style="font-family:'Syne',sans-serif;font-weight:700;font-size:22px;margin-bottom:28px">Contact Information</h2>
+          <div class="contact-info-item"><div class="ci-icon">📍</div><div><div class="ci-label">Location</div><div class="ci-value">OMSHANTI BUILDING, PASALAPUDI-RCPM BYPASS</div></div></div>
+          <div class="contact-info-item"><div class="ci-icon">📞</div><div><div class="ci-label">Phone / WhatsApp</div><div class="ci-value"><a href="tel:+919148543822">+91 9148543822</a></div></div></div>
+          <div class="contact-info-item"><div class="ci-icon">✉️</div><div><div class="ci-label">Email</div><div class="ci-value"><a href="mailto:info@techexpertsolutions.in">info@techexpertsolutions.in</a></div></div></div>
+          <div class="contact-info-item"><div class="ci-icon">🌐</div><div><div class="ci-label">Website</div><div class="ci-value"><a href="https://techexpertsolutions.in" target="_blank">techexpertsolutions.in</a></div></div></div>
+          <div class="contact-info-item"><div class="ci-icon">💼</div><div><div class="ci-label">LinkedIn</div><div class="ci-value"><a href="https://linkedin.com/in/janardhan-vasamsetti-299866b4" target="_blank">Janardhan Vasamsetti</a></div></div></div>
+          <div class="orange-card" style="padding:20px;display:flex;align-items:center;gap:16px;margin-top:8px">
+            <div style="font-size:40px">💬</div>
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:4px">Get Instant Response</div>
+              <div style="font-size:13px;color:#94a3b8;margin-bottom:10px">Message us on WhatsApp now</div>
+              <a href="https://wa.me/919148543822" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:700;padding:10px 18px;border-radius:12px;font-size:13px;text-decoration:none">💬 WhatsApp Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="orange-card" style="padding:32px">
+          <h2 style="font-family:'Syne',sans-serif;font-weight:700;font-size:20px;margin-bottom:24px">Send Us a Message</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="form-group">
+              <label class="field-label">Name *</label>
+              <input class="input-field" placeholder="Full name"/>
+            </div>
+            <div class="form-group">
+              <label class="field-label">Phone</label>
+              <input class="input-field" placeholder="+91 9XXXXXXXXX"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="field-label">Email *</label>
+            <input class="input-field" type="email" placeholder="your@email.com"/>
+          </div>
+          <div class="form-group">
+            <label class="field-label">Interested In</label>
+            <select class="input-field">
+              <option>Select course...</option>
+              <option>AWS DevOps Engineer</option>
+              <option>Mainframe Development</option>
+              <option>Both Courses</option>
+              <option>Free Demo Session</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="field-label">Message</label>
+            <textarea class="input-field" style="height:100px;resize:none" placeholder="Tell us about yourself and your goals..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center" onclick="this.textContent='✅ Sent! We\'ll be in touch.';this.style.background='#22c55e';this.style.pointerEvents='none'">Send Message 🚀</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== LOGIN ===================== -->
+<div id="page-login" class="page">
+  <div style="min-height:80vh;display:flex;align-items:center;justify-content:center;padding:40px 24px">
+    <div class="orange-card" style="padding:40px;width:100%;max-width:420px">
+      <div style="text-align:center;margin-bottom:32px">
+        <div style="font-size:56px;margin-bottom:12px">🎓</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:900;font-size:26px">Welcome Back</div>
+        <div style="font-size:14px;color:#94a3b8;margin-top:8px">Login to your student portal</div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Email</label>
+        <input class="input-field" type="email" placeholder="your@email.com"/>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Password</label>
+        <input class="input-field" type="password" placeholder="••••••••"/>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="showPage('student');setTabByIndex(8)">Login →</button>
+      <p style="text-align:center;font-size:14px;color:#94a3b8;margin-top:24px">Don't have an account? <a href="#" onclick="showPage('register');setTabByIndex(7)" style="color:var(--orange);font-weight:600;text-decoration:none">Register here</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== REGISTER ===================== -->
+<div id="page-register" class="page">
+  <div style="min-height:80vh;display:flex;align-items:center;justify-content:center;padding:40px 24px">
+    <div class="orange-card" style="padding:40px;width:100%;max-width:440px">
+      <div style="text-align:center;margin-bottom:32px">
+        <div style="font-size:56px;margin-bottom:12px">🚀</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:900;font-size:26px">Start Your Journey</div>
+        <div style="font-size:14px;color:#94a3b8;margin-top:8px">Create your student account</div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Full Name</label>
+        <input class="input-field" placeholder="Your full name"/>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Email</label>
+        <input class="input-field" type="email" placeholder="your@email.com"/>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Phone (WhatsApp)</label>
+        <input class="input-field" placeholder="+91 9XXXXXXXXX"/>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Course</label>
+        <select class="input-field">
+          <option value="aws_devops">AWS DevOps Engineer</option>
+          <option value="mainframe">Mainframe Development</option>
+          <option value="both">Both Courses</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Password</label>
+        <input class="input-field" type="password" placeholder="Min 8 characters"/>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center" onclick="showPage('student');setTabByIndex(8)">Create Account →</button>
+      <p style="text-align:center;font-size:14px;color:#94a3b8;margin-top:24px">Already have an account? <a href="#" onclick="showPage('login');setTabByIndex(6)" style="color:var(--orange);font-weight:600;text-decoration:none">Login here</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== STUDENT DASHBOARD ===================== -->
+<div id="page-student" class="page">
+  <div style="padding:28px 24px">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="sidebar-head">
+          <div class="role">🎓 Student Portal</div>
+          <div class="name">VEERAPRASAD KODURI</div>
+        </div>
+        <div class="sidebar-nav">
+          <div class="sidebar-link active" onclick="showStudentTab('overview',this)"><span>📊</span> Overview</div>
+          <div class="sidebar-link" onclick="showStudentTab('videos',this)"><span>📹</span> Videos</div>
+          <div class="sidebar-link" onclick="showStudentTab('materials',this)"><span>📄</span> Materials</div>
+          <div class="sidebar-link" onclick="showStudentTab('assignments',this)"><span>📝</span> Assignments</div>
+          <div class="sidebar-link" onclick="showStudentTab('tests',this)"><span>🧪</span> Mock Tests</div>
+          <div class="sidebar-link" onclick="showStudentTab('interview',this)"><span>🤖</span> AI Interview</div>
+          <div class="sidebar-link" onclick="showStudentTab('profile',this)"><span>👤</span> Profile</div>
+        </div>
+        <div style="padding:14px;border-top:1px solid rgba(255,255,255,.08)">
+          <div style="font-size:13px;color:#555;cursor:pointer;padding:8px" onclick="showPage('home');setTabByIndex(0)">🚪 Logout</div>
+        </div>
+      </div>
+      <!-- Main -->
+      <div class="dashboard-main">
+        <!-- OVERVIEW -->
+        <div id="st-overview">
+          <div class="dash-title">My Dashboard</div>
+          <div class="grid-4" style="margin-bottom:24px">
+            <div class="orange-card stat-card"><div class="stat-icon">✅</div><div class="stat-big">24</div><div class="stat-sublabel">Videos Completed</div></div>
+            <div class="orange-card stat-card"><div class="stat-icon">📤</div><div class="stat-big">8</div><div class="stat-sublabel">Assignments Done</div></div>
+            <div class="orange-card stat-card"><div class="stat-icon">🎯</div><div class="stat-big">82%</div><div class="stat-sublabel">Avg Test Score</div></div>
+            <div class="orange-card stat-card"><div class="stat-icon">🔔</div><div class="stat-big">3</div><div class="stat-sublabel">Notifications</div></div>
+          </div>
+          <div class="orange-card" style="padding:20px">
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:16px">Recent Notifications</div>
+            <div style="display:flex;align-items:start;gap:12px;padding:12px;background:rgba(255,255,255,.04);border-radius:12px;margin-bottom:10px">
+              <span style="font-size:20px">🔔</span><div><div style="font-size:13px;font-weight:600">New Video Uploaded</div><div style="font-size:12px;color:#666;margin-top:2px">Week 5: Advanced Kubernetes — EKS Cluster Setup</div></div>
+            </div>
+            <div style="display:flex;align-items:start;gap:12px;padding:12px;background:rgba(255,255,255,.04);border-radius:12px;margin-bottom:10px">
+              <span style="font-size:20px">🔔</span><div><div style="font-size:13px;font-weight:600">Assignment Graded</div><div style="font-size:12px;color:#666;margin-top:2px">Your Docker assignment scored 90/100 — Great work!</div></div>
+            </div>
+            <div style="display:flex;align-items:start;gap:12px;padding:12px;background:rgba(255,255,255,.04);border-radius:12px">
+              <span style="font-size:20px">🔔</span><div><div style="font-size:13px;font-weight:600">Mock Test Available</div><div style="font-size:12px;color:#666;margin-top:2px">AWS SAA Practice Test #3 is now live</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- VIDEOS -->
+        <div id="st-videos" style="display:none">
+          <div class="dash-title">Course Videos</div>
+          <div class="video-item"><div class="video-thumb">✅</div><div class="video-info"><div class="video-title">Introduction to AWS &amp; Cloud Computing</div><div class="video-meta">Week 1 · 45 min</div><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div></div><div class="watch-btn">Watch →</div></div>
+          <div class="video-item"><div class="video-thumb">✅</div><div class="video-info"><div class="video-title">EC2 Instances — Launch &amp; Configuration</div><div class="video-meta">Week 1 · 60 min</div><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div></div><div class="watch-btn">Watch →</div></div>
+          <div class="video-item"><div class="video-thumb">▶️</div><div class="video-info"><div class="video-title">S3 Deep Dive — Buckets, Policies &amp; CDN</div><div class="video-meta">Week 2 · 55 min</div><div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div></div><div class="watch-btn">Watch →</div></div>
+          <div class="video-item" style="opacity:.6"><div class="video-thumb">🔒</div><div class="video-info"><div class="video-title">Docker &amp; Containerization Fundamentals</div><div class="video-meta">Week 3 · 90 min</div><div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div></div><div class="watch-btn" style="color:#555">Locked</div></div>
+          <div class="video-item" style="opacity:.6"><div class="video-thumb">🔒</div><div class="video-info"><div class="video-title">Kubernetes Orchestration — Getting Started</div><div class="video-meta">Week 4 · 75 min</div><div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div></div><div class="watch-btn" style="color:#555">Locked</div></div>
+        </div>
+        <!-- MATERIALS -->
+        <div id="st-materials" style="display:none">
+          <div class="dash-title">Study Materials</div>
+          <div style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin-bottom:10px"><div style="font-size:28px">📚</div><div style="flex:1"><div style="font-size:14px;font-weight:600">AWS DevOps Complete Notes</div><div style="font-size:12px;color:#666;margin-top:3px">Comprehensive PDF · 4.2 MB</div></div><a href="#" style="background:rgba(255,153,0,.1);border:1px solid rgba(255,153,0,.25);color:var(--orange);font-size:13px;font-weight:600;padding:8px 16px;border-radius:10px;text-decoration:none">Download</a></div>
+          <div style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin-bottom:10px"><div style="font-size:28px">🎤</div><div style="flex:1"><div style="font-size:14px;font-weight:600">Top 100 AWS Interview Questions</div><div style="font-size:12px;color:#666;margin-top:3px">Interview Prep · 1.8 MB</div></div><a href="#" style="background:rgba(255,153,0,.1);border:1px solid rgba(255,153,0,.25);color:var(--orange);font-size:13px;font-weight:600;padding:8px 16px;border-radius:10px;text-decoration:none">Download</a></div>
+          <div style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)"><div style="font-size:28px">📋</div><div style="flex:1"><div style="font-size:14px;font-weight:600">DevOps Commands Cheat Sheet</div><div style="font-size:12px;color:#666;margin-top:3px">Quick Reference · 0.5 MB</div></div><a href="#" style="background:rgba(255,153,0,.1);border:1px solid rgba(255,153,0,.25);color:var(--orange);font-size:13px;font-weight:600;padding:8px 16px;border-radius:10px;text-decoration:none">Download</a></div>
+        </div>
+        <!-- ASSIGNMENTS -->
+        <div id="st-assignments" style="display:none">
+          <div class="dash-title">Assignments</div>
+          <div class="orange-card assignment-card" style="border-color:rgba(34,197,94,.2)">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px">
+              <div class="assignment-title">Week 1: Deploy EC2 with Nginx</div>
+              <span class="tag green">✓ Graded · 90/100</span>
+            </div>
+            <div class="assignment-desc">Launch an EC2 instance, install Nginx, configure security groups and expose on port 80. Push configs to GitHub.</div>
+          </div>
+          <div class="orange-card assignment-card" style="border-color:rgba(34,197,94,.2)">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px">
+              <div class="assignment-title">Week 2: S3 Static Website</div>
+              <span class="tag green">✓ Submitted</span>
+            </div>
+            <div class="assignment-desc">Host a static HTML website on S3 with CloudFront CDN. Enable versioning and add lifecycle rules.</div>
+          </div>
+          <div class="orange-card assignment-card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px">
+              <div class="assignment-title">Week 3: Dockerize a Node.js App</div>
+              <div class="due-date">📅 Due: 20 Jun 2026</div>
+            </div>
+            <div class="assignment-desc">Containerize a sample Node.js REST API with Docker. Push to DockerHub and provide the docker-compose.yml.</div>
+            <div style="display:flex;gap:10px;margin-top:12px">
+              <input class="input-field" placeholder="Paste GitHub repo link..." style="flex:1"/>
+              <button class="btn-primary" style="padding:10px 20px;font-size:13px">Submit</button>
+            </div>
+          </div>
+        </div>
+        <!-- TESTS -->
+        <div id="st-tests" style="display:none">
+          <div class="dash-title">Mock Tests</div>
+          <div class="grid-2">
+            <div class="orange-card test-card"><div class="test-icon">🧪</div><div class="test-title">AWS Solutions Architect SAA-C03 Practice #1</div><div class="test-meta"><span>📋 65 Questions</span><span>⏱️ 90 min</span></div><div class="start-btn">Start Test →</div></div>
+            <div class="orange-card test-card"><div class="test-icon">🧪</div><div class="test-title">DevOps Fundamentals Aptitude Test</div><div class="test-meta"><span>📋 40 Questions</span><span>⏱️ 45 min</span></div><div class="start-btn">Start Test →</div></div>
+            <div class="orange-card test-card"><div class="test-icon">🧪</div><div class="test-title">Linux & Shell Scripting Assessment</div><div class="test-meta"><span>📋 30 Questions</span><span>⏱️ 30 min</span></div><div class="start-btn">Start Test →</div></div>
+            <div class="orange-card test-card"><div class="test-icon">🧪</div><div class="test-title">Docker & Kubernetes Mastery Quiz</div><div class="test-meta"><span>📋 50 Questions</span><span>⏱️ 60 min</span></div><div class="start-btn">Start Test →</div></div>
+          </div>
+        </div>
+        <!-- AI INTERVIEW -->
+        <div id="st-interview" style="display:none">
+          <div class="dash-title">AI Interview Practice</div>
+          <div class="orange-card" style="padding:32px;text-align:center;margin-bottom:20px">
+            <div style="font-size:56px;margin-bottom:16px">🤖</div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:20px;margin-bottom:8px">AI-Powered Interview Simulator</div>
+            <p style="color:#94a3b8;font-size:14px;line-height:1.7;max-width:440px;margin:0 auto 24px">Practice real HR and technical interview questions with our AI. Get instant feedback on your answers and confidence score.</p>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px">
+              <span class="tag">HR Round</span>
+              <span class="tag">Technical Round</span>
+              <span class="tag cyan">AWS Questions</span>
+              <span class="tag cyan">DevOps Scenarios</span>
+            </div>
+            <button class="btn-primary" style="margin:0 auto">Start AI Interview Session 🤖</button>
+          </div>
+          <div class="orange-card" style="padding:20px">
+            <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px">Sample Question</div>
+            <div style="background:rgba(255,255,255,.04);border-radius:14px;padding:16px;margin-bottom:16px">
+              <div style="font-size:13px;color:#94a3b8;margin-bottom:8px">Technical Question · AWS</div>
+              <div style="font-size:15px;font-weight:600">"Explain the difference between AWS Security Groups and Network ACLs. When would you use each?"</div>
+            </div>
+            <textarea class="input-field" style="height:80px;resize:none" placeholder="Type your answer here..."></textarea>
+            <button class="btn-primary" style="margin-top:12px;font-size:13px;padding:10px 20px">Submit Answer &amp; Get Feedback</button>
+          </div>
+        </div>
+        <!-- PROFILE -->
+        <div id="st-profile" style="display:none">
+          <div class="dash-title">My Profile</div>
+          <div class="orange-card" style="padding:28px;max-width:460px">
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08)">
+              <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:900;font-size:24px;color:var(--navy)">R</div>
+              <div><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:20px">VEERAPRASAD KODURI</div><div style="color:var(--orange);font-size:13px;font-weight:600;margin-top:3px">AWS DEVOPS</div></div>
+            </div>
+            <div style="display:grid;gap:16px">
+              <div><div style="font-size:11px;color:#666;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px">Email</div><div style="font-size:14px;color:#fff">veeraprasad.koduri@email.com</div></div>
+              <div><div style="font-size:11px;color:#666;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px">Phone</div><div style="font-size:14px;color:#fff">+91 8886309368</div></div>
+              <div><div style="font-size:11px;color:#666;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px">Batch</div><div style="font-size:14px;color:#fff">Batch 2026 — June</div></div>
+              <div><div style="font-size:11px;color:#666;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px">Enrolled</div><div style="font-size:14px;color:#fff">15 Jan 2026</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ADMIN DASHBOARD ===================== -->
+<div id="page-admin" class="page">
+  <div style="padding:28px 24px">
+    <div class="dashboard-layout">
+      <div class="sidebar admin-sidebar">
+        <div class="sidebar-head">
+          <div class="role">⚡ Admin Panel</div>
+          <div class="name">Janardhan Vasamsetti</div>
+        </div>
+        <div class="sidebar-nav">
+          <div class="sidebar-link active" onclick="showAdminTab('overview',this)"><span>📊</span> Overview</div>
+          <div class="sidebar-link" onclick="showAdminTab('students',this)"><span>🎓</span> Students</div>
+          <div class="sidebar-link" onclick="showAdminTab('videos',this)"><span>📹</span> Videos</div>
+          <div class="sidebar-link" onclick="showAdminTab('materials',this)"><span>📄</span> Materials</div>
+          <div class="sidebar-link" onclick="showAdminTab('assignments',this)"><span>📝</span> Assignments</div>
+          <div class="sidebar-link" onclick="showAdminTab('placements',this)"><span>🏆</span> Placements</div>
+          <div class="sidebar-link" onclick="showAdminTab('tests',this)"><span>🧪</span> Mock Tests</div>
+          <div class="sidebar-link" onclick="showAdminTab('inquiries',this)"><span>📬</span> Inquiries</div>
+        </div>
+        <div style="padding:14px;border-top:1px solid rgba(255,255,255,.08)">
+          <div style="font-size:13px;color:#555;cursor:pointer;padding:8px" onclick="showPage('home');setTabByIndex(0)">🚪 Logout</div>
+        </div>
+      </div>
+      <div class="dashboard-main">
+        <!-- OVERVIEW -->
+        <div id="ad-overview">
+          <div class="dash-title">Admin Overview</div>
+          <div class="grid-4" style="margin-bottom:24px">
+            <div class="orange-card stat-card"><div class="stat-icon">🎓</div><div class="stat-big">142</div><div class="stat-sublabel">Total Students</div></div>
+            <div class="orange-card stat-card"><div class="stat-icon">🏆</div><div class="stat-big">134</div><div class="stat-sublabel">Placed Students</div></div>
+            <div class="orange-card stat-card"><div class="stat-icon">📬</div><div class="stat-big">7</div><div class="stat-sublabel">New Inquiries</div></div>
+            <div class="orange-card stat-card"><div class="stat-icon">📈</div><div class="stat-big">95%</div><div class="stat-sublabel">Placement Rate</div></div>
+          </div>
+          <div class="orange-card" style="padding:24px">
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:16px">Quick Actions</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+              <div class="sidebar-link" onclick="showAdminTab('students',document.querySelector('.admin-sidebar .sidebar-link'))"><span>🎓</span> Students</div>
+              <div class="sidebar-link" onclick="showAdminTab('videos',this)"><span>📹</span> Videos</div>
+              <div class="sidebar-link" onclick="showAdminTab('placements',this)"><span>🏆</span> Placements</div>
+              <div class="sidebar-link" onclick="showAdminTab('inquiries',this)"><span>📬</span> Inquiries</div>
+            </div>
+          </div>
+        </div>
+        <!-- STUDENTS -->
+        <div id="ad-students" style="display:none">
+          <div class="dash-title">Students</div>
+          <div class="orange-card" style="overflow:hidden">
+            <div style="display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 1fr;padding:12px 20px;font-size:11px;font-weight:700;color:#666;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.06)">
+              <span>Student</span><span>Course</span><span>Joined</span><span>Progress</span><span>Status</span>
+            </div>
+            <div style="display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 1fr;padding:14px 20px;align-items:center;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px">
+              <div style="display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--cyan));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--navy)">R</div><span style="font-weight:600">veeraprasad koduri</span></div>
+              <span style="color:#94a3b8">AWS DevOps</span><span style="color:#94a3b8">Jan 2026</span><span style="color:var(--orange)">64%</span><span class="tag green" style="font-size:11px">Active</span>
+            </div>
+            <div style="display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 1fr;padding:14px 20px;align-items:center;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px">
+              <div style="display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),#6366f1);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff">P</div><span style="font-weight:600">Priya</span></div>
+              <span style="color:#94a3b8">Mainframe</span><span style="color:#94a3b8">Feb 2026</span><span style="color:var(--orange)">40%</span><span class="tag green" style="font-size:11px">Active</span>
+            </div>
+            <div style="display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 1fr;padding:14px 20px;align-items:center;font-size:13px">
+              <div style="display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:50%;background:rgba(255,153,0,.2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--orange)">A</div><span style="font-weight:600">veera</span></div>
+              <span style="color:#94a3b8">Both</span><span style="color:#94a3b8">Mar 2026</span><span style="color:var(--orange)">88%</span><span class="tag" style="font-size:11px;background:rgba(0,212,255,.1);color:var(--cyan);border-color:rgba(0,212,255,.2)">Placed</span>
+            </div>
+          </div>
+        </div>
+        <!-- UPLOAD VIDEO -->
+        <div id="ad-videos" style="display:none">
+          <div class="dash-title">Upload Video</div>
+          <div class="orange-card" style="padding:28px;max-width:600px">
+            <div class="form-group"><label class="field-label">Title *</label><input class="input-field" placeholder="e.g. AWS EC2 Deep Dive"/></div>
+            <div class="form-group"><label class="field-label">Description</label><textarea class="input-field" style="height:80px;resize:none" placeholder="Video description..."></textarea></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="form-group"><label class="field-label">Course</label><select class="input-field"><option>Select Course</option><option>AWS DevOps</option><option>Mainframe</option></select></div>
+              <div class="form-group"><label class="field-label">Week Number</label><input class="input-field" type="number" value="1" min="1"/></div>
+            </div>
+            <div class="form-group"><label class="field-label">Video File * (MP4)</label><input type="file" accept="video/*" class="input-field" style="padding:10px"/></div>
+            <div class="form-group"><label class="field-label">Thumbnail (JPG/PNG)</label><input type="file" accept="image/*" class="input-field" style="padding:10px"/></div>
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:20px"><input type="checkbox" style="width:16px;height:16px;accent-color:var(--orange)"/><span style="font-size:13px;color:#ccc">Mark as free preview</span></label>
+            <button class="btn-primary" style="width:100%;justify-content:center">📤 Upload Video</button>
+          </div>
+        </div>
+        <!-- PLACEMENTS ADMIN -->
+        <div id="ad-placements" style="display:none">
+          <div class="dash-title">Add Placement Record</div>
+          <div class="orange-card" style="padding:28px;max-width:600px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="form-group"><label class="field-label">Student Name *</label><input class="input-field" placeholder="Full name"/></div>
+              <div class="form-group"><label class="field-label">Company *</label><input class="input-field" placeholder="Company name"/></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="form-group"><label class="field-label">Role</label><input class="input-field" placeholder="Job title"/></div>
+              <div class="form-group"><label class="field-label">Package (LPA)</label><input class="input-field" type="number" placeholder="12.5"/></div>
+            </div>
+            <div class="form-group"><label class="field-label">Course Completed</label><select class="input-field"><option>AWS DevOps</option><option>Mainframe</option><option>Both</option></select></div>
+            <div class="form-group"><label class="field-label">Testimonial</label><textarea class="input-field" style="height:80px;resize:none" placeholder="Student testimonial..."></textarea></div>
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:20px"><input type="checkbox" checked style="width:16px;height:16px;accent-color:var(--orange)"/><span style="font-size:13px;color:#ccc">Featured on homepage</span></label>
+            <button class="btn-primary" style="width:100%;justify-content:center">✅ Add Placement Record</button>
+          </div>
+        </div>
+        <!-- OTHER ADMIN TABS -->
+        <div id="ad-materials" style="display:none"><div class="dash-title">Materials</div><div class="orange-card" style="padding:48px;text-align:center;color:#555">📄 Materials management coming soon...</div></div>
+        <div id="ad-assignments" style="display:none"><div class="dash-title">Assignments</div><div class="orange-card" style="padding:48px;text-align:center;color:#555">📝 Assignment management coming soon...</div></div>
+        <div id="ad-tests" style="display:none"><div class="dash-title">Mock Tests</div><div class="orange-card" style="padding:48px;text-align:center;color:#555">🧪 Test builder coming soon...</div></div>
+        <div id="ad-inquiries" style="display:none">
+          <div class="dash-title">Inquiries</div>
+          <div class="orange-card" style="overflow:hidden">
+            <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;padding:12px 20px;font-size:11px;font-weight:700;color:#666;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.06)"><span>Name</span><span>Course Interest</span><span>Date</span><span>Status</span></div>
+            <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;padding:14px 20px;align-items:center;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px"><span style="font-weight:600">veera prasad</span><span style="color:#94a3b8">AWS DevOps</span><span style="color:#94a3b8">12 Jun 2026</span><span class="tag" style="font-size:11px">New</span></div>
+            <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;padding:14px 20px;align-items:center;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px"><span style="font-weight:600">Lakshmi Devi</span><span style="color:#94a3b8">Mainframe</span><span style="color:#94a3b8">11 Jun 2026</span><span class="tag green" style="font-size:11px">Replied</span></div>
+            <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;padding:14px 20px;align-items:center;font-size:13px"><span style="font-weight:600">Mohan Rao</span><span style="color:#94a3b8">Both Courses</span><span style="color:#94a3b8">10 Jun 2026</span><span class="tag" style="font-size:11px">New</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER (shown on public pages) -->
+<div id="main-footer">
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="34" height="34" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="10" fill="rgba(255,153,0,0.12)"/><path d="M14 10h16M22 10v24" stroke="#ff9900" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="10" r="4" fill="#00d4ff"/><path d="M14 28 Q14 36 22 36 Q30 36 30 28" stroke="#ff9900" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+            <div><div style="font-family:'Syne',sans-serif;font-weight:900;font-size:16px;color:#fff">TECH EXPERT</div><div style="font-family:'Syne',sans-serif;font-weight:600;font-size:10px;color:var(--orange);letter-spacing:2px">SOLUTIONS</div></div>
+          </div>
+          <p>East Godavari's premier AWS DevOps &amp; Mainframe training institute. Founded by Janardhan Vasamsetti. Building careers since 2015.</p>
+          <div class="footer-socials">
+            <a href="https://linkedin.com/in/janardhan-vasamsetti-299866b4" target="_blank" class="social-btn social-li">in</a>
+            <a href="https://wa.me/919148543822" class="social-btn social-wa">W</a>
+            <a href="https://techexpertsolutions.in" target="_blank" class="social-btn social-web">🌐</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Courses</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('courses');setTabByIndex(2)">AWS DevOps Engineer</a></li>
+            <li><a href="#" onclick="showPage('courses');setTabByIndex(2)">Mainframe Development</a></li>
+            <li><a href="#" onclick="showPage('contact');setTabByIndex(5)">Free Demo Session</a></li>
+            <li><a href="#" onclick="showPage('placements');setTabByIndex(4)">Placement Record</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('about');setTabByIndex(1)">About Us</a></li>
+            <li><a href="#" onclick="showPage('trainers');setTabByIndex(3)">Our Trainers</a></li>
+            <li><a href="#" onclick="showPage('placements');setTabByIndex(4)">Placements</a></li>
+            <li><a href="#" onclick="showPage('contact');setTabByIndex(5)">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item"><div class="fc-icon">📍</div><div class="fc-text">OMSHANTHI BULIDING,PASALAPUDI,RCPM BYPASS</div></div>
+          <div class="footer-contact-item"><div class="fc-icon">📞</div><div class="fc-text"><a href="tel:+919148543822">+91 9148543822</a></div></div>
+          <div class="footer-contact-item"><div class="fc-icon">✉️</div><div class="fc-text"><a href="mailto:info@techexpertsolutions.in">info@techexpertsolutions.in</a></div></div>
+          <div class="footer-contact-item"><div class="fc-icon">🌐</div><div class="fc-text"><a href="https://techexpertsolutions.in" target="_blank">techexpertsolutions.in</a></div></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Tech Expert Solutions. All rights reserved.</p>
+        <p>Designed BY VEERAPRASAD &amp; built with ❤️ for aspiring AWS cloud professionals.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+  <div class="wa-popup" id="wa-popup" style="display:none">
+    <div class="wa-popup-head">
+      <div><div class="title">Chat with Us!</div><div class="sub">Typically replies within minutes</div></div>
+      <button onclick="toggleWA()" style="background:none;border:none;color:#666;cursor:pointer;font-size:18px">✕</button>
+    </div>
+    <a href="https://wa.me/919148543822?text=Hello! I'm interested in your AWS DevOps training." target="_blank" class="wa-cta1">💬 AWS DevOps Enquiry</a>
+    <a href="https://wa.me/919148543822?text=Hello! I'm interested in the Mainframe Development training." target="_blank" class="wa-cta2">🖥️ Mainframe Enquiry</a>
+    <a href="https://wa.me/919148543822?text=Hello! I'd like to book a free demo session." target="_blank" class="wa-cta3">🎓 Book Free Demo</a>
+    <div class="wa-popup-foot">+91 9148543822 · info@techexpertsolutions.in</div>
+  </div>
+  <button class="wa-btn" onclick="toggleWA()" aria-label="Chat on WhatsApp">💬</button>
+</div>
+
+<script>
+  const PAGES_WITH_FOOTER = ['home','about','courses','trainers','placements','contact'];
+
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById('page-' + name);
+    if (el) el.classList.add('active');
+    const footer = document.getElementById('main-footer');
+    footer.style.display = PAGES_WITH_FOOTER.includes(name) ? 'block' : 'none';
+    window.scrollTo(0,0);
+  }
+
+  function setTab(btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function setTabByIndex(i) {
+    const tabs = document.querySelectorAll('.tab-btn');
+    tabs.forEach(b => b.classList.remove('active'));
+    if (tabs[i]) tabs[i].classList.add('active');
+  }
+
+  function highlightNav(el) {
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+    return false;
+  }
+
+  function showStudentTab(tab, clickedEl) {
+    ['overview','videos','materials','assignments','tests','interview','profile'].forEach(t => {
+      const el = document.getElementById('st-' + t);
+      if (el) el.style.display = t === tab ? 'block' : 'none';
+    });
+    document.querySelectorAll('#page-student .sidebar-link').forEach(l => l.classList.remove('active'));
+    if (clickedEl && clickedEl.classList) clickedEl.classList.add('active');
+  }
+
+  function showAdminTab(tab, clickedEl) {
+    ['overview','students','videos','materials','assignments','placements','tests','inquiries'].forEach(t => {
+      const el = document.getElementById('ad-' + t);
+      if (el) el.style.display = t === tab ? 'block' : 'none';
+    });
+    document.querySelectorAll('#page-admin .sidebar-link').forEach(l => l.classList.remove('active'));
+    if (clickedEl && clickedEl.classList) clickedEl.classList.add('active');
+  }
+
+  function toggleWA() {
+    const p = document.getElementById('wa-popup');
+    p.style.display = p.style.display === 'none' ? 'block' : 'none';
+  }
+
+  // Init
+  showPage('home');
+</script>
+</body>
+</html>
